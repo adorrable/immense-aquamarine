@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Airflare — Premium Travel Agency</title>
+  <style>
+    :root{
+      --bg: #f7f4ee;
+      --surface: #ffffff;
+      --text: #1b1b1b;
+      --muted: #6b6b6b;
+      --green: #1d6b3a; /* Africa-inspired green */
+      --gold: #d4af37; /* premium gold */
+      --earth: #c57b3a; /* earthy accent */
+      --cream: #f7efe4;
+      --shadow: 0 8px 24px rgba(0,0,0,.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: var(--text); background: var(--bg); scroll-behavior: smooth; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* Layout */
+    .container { width: 92%; max-width: 1100px; margin: 0 auto; }
+    .section { padding: 72px 0; }
+    .grid { display: grid; gap: 28px; }
+
+    /* Navigation */
+    .nav { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.92); border-bottom: 1px solid #eee; backdrop-filter: saturate(1.2) blur(6px); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .logo { font-weight: 700; font-size: 1.5rem; letter-spacing: .5px; color: var(--green); }
+    .nav-items { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .nav-item { padding: 8px 12px; border-radius: 999px; background: #fff; color: #333; font-weight: 500; }
+    .nav-item:hover { background: #f3f3f3; }
+
+    /* Hero */
+    #hero { background: linear-gradient(135deg, #fff, #f9f6f0 60%); position: relative; overflow: hidden; }
+    .hero-content { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center; padding: 54px 0; }
+    .eyebrow { color: var(--green); font-weight: 700; letter-spacing: .5px; font-size: .95rem; text-transform: uppercase; }
+    .hero h1 { font-size: 2.7rem; line-height: 1.05; margin: 8px 0 12px; letter-spacing: .2px; }
+    .hero p { font-size: 1.05rem; line-height: 1.75; color: var(--muted); }
+    .cta-row { display: flex; gap: 12px; align-items: center; margin-top: 18px; }
+    .btn { padding: 14px 22px; border-radius: 999px; border: 0; font-weight: 700; cursor: pointer; background: var(--green); color: #fff; box-shadow: 0 6px 14px rgba(0,0,0,.08); }
+    .btn.secondary { background: #ffffff; color: var(--green); border: 2px solid var(--green); }
+    .hero-image { border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+    @media (max-width: 1024px){ .hero-content { grid-template-columns: 1fr; text-align: left; } }
+    @media (max-width: 720px){ .hero h1 { font-size: 2rem; } }
+
+    /* Section styles */
+    h2 { font-size: 1.9rem; margin-bottom: 14px; }
+    h3 { font-size: 1.25rem; margin: 0 0 8px; }
+    .section-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+
+    /* Cards for services */
+    .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: var(--shadow); display: grid; grid-template-rows: auto 1fr auto; gap: 12px; }
+    .card img { width: 100%; height: 160px; object-fit: cover; border-radius: 10px; }
+    .card h4 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+    .service-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+
+    /* Why Airflare */
+    .bullets { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .bullet { background: #fff; padding: 12px 14px; border-radius: 10px; border-left: 4px solid var(--green); }
+
+    /* Reviews */
+    .review { background: #fff; padding: 14px 16px; border-radius: 12px; border: 1px solid #f0f0f0; }
+    .review + .review { margin-top: 12px; }
+
+    /* FAQs */
+    details { background: #fff; padding: 14px 16px; border-radius: 10px; border: 1px solid #eee; margin-bottom: 12px; }
+    summary { font-weight: 600; cursor: pointer; }
+    details[open] { outline: 2px solid #f0f0f0; }
+
+    /* Footer */
+    footer { color: var(--muted); font-size: .92rem; padding: 28px 0; border-top: 1px solid #eee; }
+    .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+
+    /* Floating WhatsApp button */
+    .wa-fab { position: fixed; right: 20px; bottom: 20px; z-index: 9999; display: grid; place-items: center; width: 64px; height: 64px; background: #25D366; border-radius: 50%; box-shadow: 0 8px 16px rgba(0,0,0,.15); }
+    .wa-fab img{ width: 34px; height: 34px; }
+
+    /* Contact section tweaks */
+    #contact { background: #fff; }
+
+    /* Small screens adjustments */
+    @media (max-width: 720px){ .service-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px){ .service-grid { grid-template-columns: 1fr; } .hero-content { padding: 0; } }
+  </style>
+</head>
+<body>
+  <!-- Africa: WhatsApp integration and visuals baked in -->
+  <nav class="nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <div class="logo">Airflare</div>
+      <div class="nav-items" aria-label="Site navigation">
+        <a class="nav-item" href="#hero">Hero</a>
+        <a class="nav-item" href="#core-services">Core Services</a>
+        <a class="nav-item" href="#why-airflare">Why Airflare</a>
+        <a class="nav-item" href="#reviews">Reviews</a>
+        <a class="nav-item" href="#faqs">FAQs</a>
+        <a class="nav-item" href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" class="section">
+    <div class="container hero-content">
+      <div class="hero-copy">
+        <span class="eyebrow">Premium Travel, Redefined</span>
+        <h1>Airflare — Exquisite journeys, effortless planning, and a world of experiences at your fingertips.</h1>
+        <p>Airflare is a pinnacle in premium travel, where meticulous curation meets effortless global access. Our brand embodies luxury grounded in reliability, professionalism, and a modern, globally appealing sensibility. We craft journeys with unobtrusive precision—seamless booking, unbeatable customer service, and deeply personalized planning that anticipates your preferences. From international flights to local transfers, visa assistance to bespoke vacation packages, and corporate travel management, Airflare handles the logistics so you can focus on the moments that matter. Our global reach ensures you experience the world with consistent, concierge-level care—whether it’s a private escape to a sun-kissed coast, a high-stakes corporate itinerary, or a family celebration across continents.</p>
+        <div class="cta-row">
+          <button class="btn" aria-label="Book your trip">Book Your Trip</button>
+          <a href="https://wa.me/15551234567" class="btn secondary" aria-label="Chat on WhatsApp">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-image" aria-label="Airflare hero image">
+        <img src="https://im.runware.ai/image/ws/2/ii/af9ec62c-1f2c-4d5e-a2f5-9687e66baf5a.jpg" alt="Airflare premium travel hero banner" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE SERVICES -->
+  <section id="core-services" class="section" aria-label="Core Services">
+    <div class="container">
+      <div class="section-title"><h2>Core Services</h2></div>
+      <p style="color:var(--muted); max-width:900px; line-height:1.65;">Airflare offers a carefully curated suite of premium travel solutions designed for discerning travelers. Each service is delivered with impeccable attention to detail, ensuring comfort, convenience, and confidence at every step of the journey.</p>
+      <div class="service-grid" style="margin-top: 18px;">
+        <!-- Service 1 -->
+        <div class="card" aria-label="International & Local Flight Booking">
+          <img src="https://im.runware.ai/image/ws/2/ii/653d2dd2-9638-4288-bf87-882a5f9b9e92.jpg" alt="International & Local Flight Booking" />
+          <h4>International & Local Flight Booking</h4>
+          <p>Global reach meets local knowledge to secure optimal itineraries, fare savings, preferred seating, and seamless changes across continents.</p>
+        </div>
+        <!-- Service 2 -->
+        <div class="card" aria-label="Visa Processing & Travel Documentation">
+          <img src="https://im.runware.ai/image/ws/2/ii/2665d1f3-1dcb-4921-8353-e0471b8f0b28.jpg" alt="Visa Processing & Travel Documentation" />
+          <h4>Visa Processing & Travel Documentation</h4>
+          <p>Dedicated documentation support, earliest eligibility checks, and streamlined processes to minimize delays and maximize peace of mind.</p>
+        </div>
+        <!-- Service 3 -->
+        <div class="card" aria-label="Luxury Vacation Packages">
+          <img src="https://im.runware.ai/image/ws/2/ii/de734026-9be9-4885-9cc1-a7fd23399268.jpg" alt="Luxury Vacation Packages" />
+          <h4>Luxury Vacation Packages</h4>
+          <p>Tailor-made getaways with private stays, exclusive experiences, and curated itineraries that redefine indulgence and personalization.</p>
+        </div>
+        <!-- Service 4 -->
+        <div class="card" aria-label="Corporate & Business Travel Management">
+          <img src="https://im.runware.ai/image/ws/2/ii/3fa63ae5-6372-4ea3-8d72-39e58be487c5.jpg" alt="Corporate & Business Travel Management" />
+          <h4>Corporate & Business Travel Management</h4>
+          <p>Strategic, compliant, and cost-conscious programs engineered for duty of care, policy adherence, and seamless executive travel experience.</p>
+        </div>
+        <!-- Service 5 -->
+        <div class="card" aria-label="Hotel Reservation & Airport Transfers">
+          <img src="https://im.runware.ai/image/ws/2/ii/293eecaf-72c1-442a-8218-1ece78c123d7.jpg" alt="Hotel Reservation & Airport Transfers" />
+          <h4>Hotel Reservation & Airport Transfers</h4>
+          <p>End-to-end arrangements—from preferred accommodations to seamless on-time transfers—crafted for comfort and efficiency.</p>
+        </div>
+        <!-- Service 6 -->
+        <div class="card" aria-label="Group Tours & Honeymoon Planning">
+          <img src="https://im.runware.ai/image/ws/2/ii/5c691068-cc69-44f8-91c0-e70075a7b953.jpg" alt="Group Tours & Honeymoon Planning" />
+          <h4>Group Tours & Honeymoon Planning</h4>
+          <p>Thoughtful arrangements for celebrations and shared adventures, ensuring every detail harmonizes with the moment and memory you envision.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY AIRFLARE -->
+  <section id="why-airflare" class="section" aria-label="Why Travelers Choose Airflare">
+    <div class="container">
+      <div class="section-title"><h2>Why Travelers Choose Airflare</h2></div>
+      <ul class="bullets" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-left: 0;"> 
+        <li class="bullet">Unmatched personalization: Every itinerary is crafted around your preferences, pace, and aspirations.</li>
+        <li class="bullet">24/7 concierge support: A dedicated travel partner available wherever you are, whenever you need help.</li>
+        <li class="bullet">Global network with local expertise: Seamless access to preferential bookings and insider experiences.</li>
+        <li class="bullet">Transparent pricing and flexible options: Clear terms, tailored payment options, and no hidden fees.</li>
+        <li class="bullet">End-to-end care: Visa guidance, documentation, transfers, and on-trip assistance for total peace of mind.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="section" aria-label="Customer Reviews" style="background: #fff;">
+    <div class="container">
+      <div class="section-title"><h2>Customer Reviews</h2></div>
+      <div class="grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px;">
+        <div class="review" aria-label="Review 1">
+          <p>— [Client Name], [Location]</p>
+          <p>Airflare delivered a flawless experience from start to finish. Professional, fast, and incredibly convenient—the trip unfolded with impeccable care.</p>
+        </div>
+        <div class="review" aria-label="Review 2">
+          <p>— [Client Name], [Location]</p>
+          <p>Professional service and rapid responses; the team anticipated needs and made every step feel effortless and stress-free.</p>
+        </div>
+        <div class="review" aria-label="Review 3">
+          <p>— [Client Name], [Location]</p>
+          <p>Seamless planning and attentive customer care. The trip felt tailor-made and smooth in every moment.</p>
+        </div>
+        <div class="review" aria-label="Review 4">
+          <p>— [Client Name], [Location]</p>
+          <p>Effortless coordination for a complex itinerary. Top-tier professionalism and a truly memorable journey.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQS -->
+  <section id="faqs" class="section" aria-label="Frequently Asked Questions">
+    <div class="container">
+      <div class="section-title"><h2>Frequently Asked Questions</h2></div>
+      <div>
+        <details>
+          <summary>How do I book a trip with Airflare?</summary>
+          <p>Start with a personal consultation to understand your goals, budget, and timing. Our travel specialists curate options, present a detailed itinerary with inclusions, and secure confirmations. A transparent quote follows, with flexible payment terms, until you approve the plan and we finalize arrangements for flights, visas, hotels, and transfers.</p>
+        </details>
+        <details>
+          <summary>Does Airflare assist with visa applications?</summary>
+          <p>Yes. We provide tailored guidance, document checklists, and timeline projections. Our team coordinates with embassies and consulates when needed, helping you prepare accurate submissions and monitor progress for timely approvals.</p>
+        </details>
+        <details>
+          <summary>What makes Airflare different from other travel agencies?</summary>
+          <p>Airflare combines meticulous personalization with a global reach and a concierge-level service ethos. We simplify complexity, deliver transparent pricing, and provide unwavering support before, during, and after your trip—ensuring consistently premium experiences.</p>
+        </details>
+        <details>
+          <summary>Does Airflare offer flexible payment options?</summary>
+          <p>We provide multiple payment options, including installments and corporate billing where appropriate, with clear terms. Your comfort and financial planning are prioritized throughout the journey.</p>
+        </details>
+        <details>
+          <summary>Can Airflare handle corporate or group travel?</summary>
+          <p>Absolutely. We design, implement, and manage complex itineraries for teams and groups, with policy adherence, cost controls, and 24/7 support for travelers on assignment or during events.</p>
+        </details>
+        <details>
+          <summary>How do I get customer support during my trip?</summary>
+          <p>Airflare provides 24/7 concierge assistance. Reach out via phone, email, or our in-app chat (where available). Our dedicated team monitors your itinerary and intervenes if changes arise, ensuring a smooth, stress-free experience.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section" aria-label="Contact Airflare">
+    <div class="container">
+      <div class="section-title"><h2>Contact Airflare</h2></div>
+      <p style="color:var(--muted); max-width:900px;">Have a question or want to start planning your journey? Reach out and we’ll get back to you.</p>
+      <form onsubmit="return false;" aria-label="Contact form" style="display:grid; gap:12px; max-width:600px;">
+        <input type="text" placeholder="Your Name" style="padding:12px; border-radius:8px; border:1px solid #ddd;" />
+        <input type="email" placeholder="Email" style="padding:12px; border-radius:8px; border:1px solid #ddd;" />
+        <textarea placeholder="Message" rows="4" style="padding:12px; border-radius:8px; border:1px solid #ddd;"></textarea>
+        <button type="button" class="btn" aria-label="Send Message (placeholder)">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="section" aria-label="Final Call to Action">
+    <div class="container" style="text-align: center;">
+      <h2 style="margin-bottom: 6px;">Ready for your next extraordinary journey?</h2>
+      <p style="color:var(--muted); max-width: 780px; margin: 0 auto 22px;">Book with Airflare and experience travel planning polished to perfection, with a global reach and a touch of luxury that feels just right for you.</p>
+      <button class="btn" aria-label="Book Now">Book Now</button>
+      <a href="https://wa.me/15551234567" class="btn secondary" aria-label="Chat with a travel specialist on WhatsApp">Chat on WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp Button (Region: Africa) -->
+  <a class="wa-fab" href="https://wa.me/15551234567" target="_blank" aria-label="WhatsApp chat with Airflare">
+    <img src="https://im.runware.ai/image/ws/2/ii/d5bf5209-397a-4679-a9ad-9a6cfb81dcca.jpg" alt="WhatsApp icon" />
+  </a>
+
+  <!-- Footer -->
+  <footer class="section" aria-label="Footer">
+    <div class="container footer-grid">
+      <div>
+        <p style="margin:0; font-weight:600;">Airflare</p>
+        <p style="margin:6px 0 0; color:var(--muted);">Luxurious travel solutions crafted for global explorers.</p>
+      </div>
+      <div style="text-align:right;">
+        <p style="margin:0;">Contact: +1 (555) 123-4567</p>
+        <p style="margin:4px 0 0;">Email: hello@airflare.example</p>
+        <a href="https://wa.me/15551234567" style="display:inline-block; margin-top:6px; color:var(--green);">WhatsApp</a>
+      </div>
+    </div>
+    <div class="container" style="text-align:center; padding-top: 16px;">
+      <p style="margin:0;">made with ❤️ by adorrable.dev</p>
+    </div>
+  </footer>
+
+  <!-- No external scripts required; page is fully static with region-based visuals and placeholders -->
+</body>
+</html>
